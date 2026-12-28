@@ -36,7 +36,8 @@ function syncSafeArea(webApp) {
 export function telegramReady() {
   const webApp=getTelegramWebApp();
   webApp?.ready?.(); webApp?.expand?.();
-  webApp?.setHeaderColor?.("#10100f"); webApp?.setBackgroundColor?.("#10100f");
+  const background=getComputedStyle(document.documentElement).getPropertyValue("--bg-canvas").trim();
+  if(background){webApp?.setHeaderColor?.(background);webApp?.setBackgroundColor?.(background);}
   syncSafeArea(webApp);
   webApp?.onEvent?.("safeAreaChanged",()=>syncSafeArea(webApp));
   webApp?.onEvent?.("contentSafeAreaChanged",()=>syncSafeArea(webApp));
