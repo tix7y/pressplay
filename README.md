@@ -1,77 +1,41 @@
-# mobile-ui-core
+# CUP // PROTOCOL
 
-A project-agnostic mobile-first UI starter for React/Vite sites and Telegram Mini Apps. It contains a restrained dark design system, reusable primitives, motion and haptic utilities, a visual showcase, an audit grid, and strict agent guardrails.
+A non-commercial, mobile-first Telegram Mini App for intentional pauses. The app has three screens:
 
-## Publish this repository and enable Template Repository
+- **Core** — choose Silence, Loop, or Night; run and stop a pause timer; see saved minutes and session stamps.
+- **Card** — generate a monochrome session card locally and share it through Telegram.
+- **Log** — browse or clear locally stored sessions.
 
-The archive includes `scripts/publish-template.sh`. After extracting it, install Git and GitHub CLI, authenticate with `gh auth login`, then run `bash scripts/publish-template.sh tix7y`. The script initializes Git, creates the public repository, pushes the starter, and enables GitHub Template Repository mode. It refuses to overwrite an existing repository.
-
-## Create a project from this template
-
-After publishing, open `tix7y/mobile-ui-core` and choose **Use this template → Create a new repository**.
-2. Clone the new repository and run:
+## Development
 
 ```bash
-npm install
+npm ci
 npm run dev
+npm run build
+npm run check
 ```
 
-3. Open `/` for the component showcase or `/audit` for layout guides.
-4. Run `npm run check` before committing and `npm run build` for a production build.
+## Telegram Mini App
 
-## Switch accent theme in 2 minutes
+The Telegram WebApp SDK is loaded in `index.html`. Startup calls `ready()` and `expand()`, applies the CUP theme to Telegram chrome, and synchronizes Telegram safe-area insets into CSS variables. Haptic feedback is used for primary interactions.
 
-Open `src/styles.css`. Keep the first import (`../design/tokens.css`) and replace the second import with one of:
+The app is intentionally client-only. Session records are stored in `localStorage`. There is no account system, backend, order API, checkout, or payment integration. The Telegram share action opens Telegram's native share flow with the current Mini App URL.
 
-```css
-@import "../design/themes/monochrome.css";
-@import "../design/themes/espresso.css";
-@import "../design/themes/slate.css";
-```
+## Logo
 
-Only one theme import should be active. The neutral palette stays unchanged.
+Place the final cup logo at `public/cup-logo.svg` (or replace the SVG asset with a PNG and update the image source in `src/pages/CupProtocol.jsx`). Until then, the shipped SVG is the temporary cup-mark fallback and favicon.
 
-## Telegram Mini App integration
+## Design system
 
-The Telegram WebApp script is loaded in `index.html`. `telegramReady()` calls `ready()` and `expand()` when the SDK is present. The wrapper safely no-ops outside Telegram and provides a development mock. The mock is not authenticated and does not create valid `initData`. Validate `initData` on your backend before trusting user identity or payment state.
+The starter's reusable UI primitives, motion utilities, spacing/radius tokens, and SPA rewrite are retained. CUP's dark monochrome palette and warm cup accent live in `design/themes/cup-protocol.css`.
 
-## Project structure
+## Mobile QA
 
-```text
-mobile-ui-core/
-├── AGENTS.md
-├── .cursorrules
-├── design/
-│   ├── tokens.css
-│   ├── color-grading.md
-│   ├── motion.tokens.css
-│   ├── motion.md
-│   ├── composition.md
-│   └── themes/
-├── references/
-│   ├── manifest.json
-│   └── README.md
-├── docs/
-│   ├── lessons-learned.md
-│   └── capability-hacks.md
-├── scripts/verify-ui.sh
-└── src/
-    ├── lib/telegram.js
-    ├── lib/motion.js
-    ├── components/ui/
-    └── pages/Showcase.jsx
-```
+Test at **390×844** in portrait:
+- Core mode selection, timer start/stop, duration BottomSheet, and animated cup mark.
+- Card content, date/mode/minutes, and Telegram share.
+- Log persistence after reload, session ordering, and clear action.
+- Bottom TabBar, BottomSheet, 44px+ touch targets, keyboard focus, and safe-area spacing.
+- Reduced-motion preference and direct route reloads (Vercel SPA rewrite).
 
-## Mobile verification checklist
-
-- Set viewport to **390x844**, device scale factor 1, and CPU throttling to 4× or 6×.
-- Check `/` and `/audit`, portrait and landscape, and browser back/forward behavior.
-- Verify 16px gutters, safe-area spacing, and 44px minimum hit targets.
-- Test press feedback, tab indicator, sheet drag/cancel, and keyboard focus.
-- Enable `prefers-reduced-motion: reduce`; transitions should become immediate without losing state feedback.
-- Test in Telegram Android/iOS where available; verify viewport changes and real haptic behavior.
-- Run `npm run check` and `npm run build`.
-
-## Scope rules
-
-This template must not acquire a product identity. Build project-specific screens in new files and preserve the UI core unless a task explicitly targets it. Read `AGENTS.md` before using an AI coding agent.
+`/audit` is no longer a product screen; the SPA rewrite serves the app shell for unknown paths.
