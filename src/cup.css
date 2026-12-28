@@ -29,7 +29,7 @@ button:disabled{cursor:not-allowed;opacity:.5}
 .cup-clock{margin:8px 0 10px;font-size:clamp(48px,14vw,68px);font-weight:300;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
 .cup-progress{height:2px;background:var(--track-bg);margin-bottom:16px}.cup-progress span{display:block;height:100%;background:var(--accent);transition:width .4s ease}
 .cup-primary{width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:800;letter-spacing:.07em}
-.cup-primary span{font-size:17px}.cup-primary.is-stop{background:var(--stop-bg);color:#f0eee8}
+.cup-primary span{font-size:17px}.cup-primary.is-stop{background:var(--stop-bg);color:var(--text-primary)}
 .cup-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
 .cup-stats div{display:grid;gap:5px;padding:12px 8px;border-top:1px solid var(--border-strong)}
 .cup-stats strong{font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}.cup-stats span{font-size:8px;letter-spacing:.07em}
