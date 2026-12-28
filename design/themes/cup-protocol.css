@@ -11,4 +11,6 @@
   --tab-surface:#191916ed; --sheet-surface:#1b1b18;
   --shadow-ink:#0005; --shadow-ink-strong:#0008;
   --backdrop-dim:#0009;
+  --accent-wash:#d9c7a012; --track-bg:#ffffff12; --stop-bg:#38342b;
+  --stamp-border:#d9c7a099; --handle-bg:#68665e;
 }
