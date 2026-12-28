@@ -99,8 +99,7 @@ export default function Showcase() {
           <div className="cart-items">{cart.map(item => <article className="cart-item" key={item.key}><div className="cart-item__copy"><h3>{item.name}</h3><p>{item.option} · {money(item.price)}</p></div><div className="quantity-stepper"><button type="button" aria-label={`Уменьшить количество ${item.name}`} onClick={() => changeQuantity(item.key, -1)}>−</button><span>{item.quantity}</span><button type="button" aria-label={`Увеличить количество ${item.name}`} onClick={() => changeQuantity(item.key, 1)}>+</button></div></article>)}</div>
           <div className="delivery-block"><span className="eyebrow">HOW TO GET IT</span><div className="delivery-switch"><button type="button" className={delivery === "pickup" ? "is-active" : ""} aria-pressed={delivery === "pickup"} onClick={() => setDelivery("pickup")}>Заберу сам</button><button type="button" className={delivery === "courier" ? "is-active" : ""} aria-pressed={delivery === "courier"} onClick={() => setDelivery("courier")}>Курьером</button></div></div>
           <div className="cart-total"><div><span>Товары</span><strong>{money(subtotal)}</strong></div><div><span>Доставка</span><strong>{delivery === "courier" ? money(90) : "Бесплатно"}</strong></div><div className="cart-total__final"><span>Итого</span><strong>{money(total)}</strong></div></div>
-          <Button block className="checkout-button" onClick={() => hapticForConfirmation("pressplay-checkout")}>Оформить заказ</Button>
-          <p className="checkout-note">Следующий шаг — подтверждение заказа.</p>
+          <p className="checkout-note">Состав заказа готов. Подключение оформления и оплаты — следующий этап.</p>
         </>}
       </section>}
     </ScreenTransition>
