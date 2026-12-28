@@ -1,0 +1,14 @@
+:root {
+  --bg-canvas:#10100f; --bg-surface:#171715; --bg-elevated:#20201d;
+  --text-primary:#f0eee8; --text-secondary:#a4a198; --text-muted:#77756d;
+  --border-subtle:#2b2a26; --border-strong:#49463e;
+  --accent:#d9c7a0; --accent-ink:#171510;
+  --accent-glow:#d9c7a077; --accent-halo:#d9c7a018; --accent-halo-strong:#d9c7a033;
+  --mark-mid:#27251f; --mark-base:#151512; --ring-subtle:#ffffff04; --ring-subtle-strong:#ffffff05;
+  --panel-start:#1c1c19; --panel-end:#141412;
+  --card-border:#4a473e; --card-spot:#343126; --card-base:#1b1b18; --card-deep:#131311;
+  --card-inset:#ffffff0b; --card-copy:#bdb7a8; --card-muted:#9b978d;
+  --tab-surface:#191916ed; --sheet-surface:#1b1b18;
+  --shadow-ink:#0005; --shadow-ink-strong:#0008;
+  --backdrop-dim:#0009;
+}
