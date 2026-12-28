@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "viewport_defaults": {
+    "mobile": "390x844",
+    "portrait": "9:16"
+  },
+  "references": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "key_moves": [
+        "one visual anchor",
+        "short headline",
+        "single primary action in reachable lower zone"
+      ],
+      "avoid": [
+        "AI-powered badges",
+        "long marketing paragraphs",
+        "decorative gradients"
+      ]
+    },
+    {
+      "id": "dashboard",
+      "type": "dashboard",
+      "key_moves": [
+        "clear information hierarchy",
+        "mixed density and whitespace",
+        "aligned metrics"
+      ],
+      "avoid": [
+        "five identical cards",
+        "icon salad",
+        "unstructured metrics"
+      ]
+    },
+    {
+      "id": "sheet",
+      "type": "sheet",
+      "key_moves": [
+        "edge-origin entrance",
+        "visible handle",
+        "safe-area-aware content"
+      ],
+      "avoid": [
+        "floating detached panel",
+        "oversized blur",
+        "unclear dismiss gesture"
+      ]
+    },
+    {
+      "id": "onboarding",
+      "type": "onboarding",
+      "key_moves": [
+        "one decision per screen",
+        "progressive disclosure",
+        "clear next action"
+      ],
+      "avoid": [
+        "feature dump",
+        "multiple competing CTAs"
+      ]
+    },
+    {
+      "id": "share-card",
+      "type": "share-card",
+      "key_moves": [
+        "single focal metric or statement",
+        "strong type hierarchy",
+        "consistent product identity"
+      ],
+      "avoid": [
+        "dense tiny text",
+        "decorative badges",
+        "unrelated visual language"
+      ]
+    },
+    {
+      "id": "landing",
+      "type": "landing",
+      "key_moves": [
+        "specific product promise",
+        "real product visual",
+        "direct CTA"
+      ],
+      "avoid": [
+        "empty slogans",
+        "generic SaaS grid",
+        "fake testimonials"
+      ]
+    }
+  ]
+}

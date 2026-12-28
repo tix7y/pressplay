@@ -1,0 +1,5 @@
+import React, { useState } from "react";
+export default function AuditGrid() {
+  const [enabled, setEnabled] = useState(true);
+  return <main className="audit-page"><header><p className="eyebrow">VISUAL QA</p><h1>Audit grid</h1><p>Toggle guides to inspect gutters, thumb reach, and safe-area spacing.</p><button className="audit-toggle" type="button" aria-pressed={enabled} onClick={() => setEnabled(value => !value)}>{enabled ? "Hide guides" : "Show guides"}</button></header><div className={`audit-stage ${enabled ? "audit-stage--on" : ""}`}><div className="audit-safe audit-safe--top">SAFE TOP</div><div className="audit-gutter audit-gutter--left">16px</div><div className="audit-gutter audit-gutter--right">16px</div><div className="audit-thumb">THUMB REACH ZONE</div><div className="audit-safe audit-safe--bottom">SAFE BOTTOM</div><div className="audit-demo"><span>CONTENT AREA</span><strong>390 × 844</strong><small>Keep primary actions inside the comfortable reach area.</small></div></div></main>;
+}
